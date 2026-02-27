@@ -4,167 +4,186 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>ING EDUCA - Validación de Certificados</title>
+    <!-- Frameworks externos -->
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
-    <!-- Librería para generación de PDF -->
     <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
     <style>
         @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap');
         
         body {
             font-family: 'Inter', sans-serif;
-            background-color: #f9fafb;
+            background-color: #f3f4f6;
         }
 
         .brand-orange { color: #FF6600; }
         .bg-brand-orange { background-color: #FF6600; }
         .bg-brand-orange:hover { background-color: #e65c00; }
         
-        .table-container {
-            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
-            border-radius: 8px;
-            overflow: hidden;
-            background: white;
+        /* Estilos de impresión */
+        @media print {
+            .no-print { display: none !important; }
+            body { background: white; padding: 0; }
+            .print-container { box-shadow: none; border: none; width: 100%; }
         }
 
-        @media print {
-            .no-print { display: none; }
-            body { background: white; }
+        /* Animación suave para transiciones */
+        .fade-in {
+            animation: fadeIn 0.3s ease-in;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
         }
     </style>
 </head>
 <body class="min-h-screen flex flex-col">
 
-    <!-- Header / Logo Section -->
-    <header class="bg-white border-b border-gray-200 py-6 px-4 no-print">
+    <!-- Encabezado con Logo Recreado -->
+    <header class="bg-white border-b border-gray-200 py-6 px-4 no-print shadow-sm">
         <div class="max-w-5xl mx-auto flex flex-col items-center sm:items-start">
-            <div class="flex items-center gap-4">
-                <div class="flex flex-col">
-                    <div class="flex items-center gap-2">
-                        <div class="flex flex-col leading-none">
-                            <span class="text-3xl font-black text-black tracking-tighter">ING</span>
-                            <span class="text-4xl font-black text-[#FF6600] tracking-tighter -mt-1">EDUCA</span>
-                        </div>
-                        <div class="ml-2">
-                            <svg width="60" height="60" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
-                                <path d="M10 40L50 15L90 40L50 65L10 40Z" fill="black"/>
-                                <path d="M85 40V65C85 65 75 70 50 70C25 70 15 65 15 65V40" stroke="black" stroke-width="2"/>
-                                <path d="M40 55V75H60V55" fill="white" stroke="black" stroke-width="2"/>
-                                <rect x="44" y="59" width="4" height="4" fill="#FF6600"/>
-                                <rect x="52" y="59" width="4" height="4" fill="white" stroke="black" stroke-width="1"/>
-                                <rect x="44" y="67" width="4" height="4" fill="white" stroke="black" stroke-width="1"/>
-                                <rect x="52" y="67" width="4" height="4" fill="white" stroke="black" stroke-width="1"/>
-                                <line x1="90" y1="40" x2="90" y2="70" stroke="black" stroke-width="2"/>
-                                <circle cx="90" cy="72" r="3" fill="black"/>
-                            </svg>
-                        </div>
-                    </div>
-                    <span class="text-[10px] font-bold text-gray-500 uppercase tracking-widest mt-1">Capacitación Superior y Construcción</span>
+            <div class="flex items-center gap-3">
+                <div class="flex flex-col leading-none">
+                    <span class="text-3xl font-black text-black tracking-tighter">ING</span>
+                    <span class="text-4xl font-black text-[#FF6600] tracking-tighter -mt-1">EDUCA</span>
+                </div>
+                <div class="ml-2">
+                    <!-- Representación SVG del logo -->
+                    <svg width="60" height="60" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M10 40L50 15L90 40L50 65L10 40Z" fill="black"/>
+                        <path d="M85 40V65C85 65 75 70 50 70C25 70 15 65 15 65V40" stroke="black" stroke-width="2"/>
+                        <path d="M40 55V75H60V55" fill="white" stroke="black" stroke-width="2"/>
+                        <rect x="44" y="59" width="4" height="4" fill="#FF6600"/>
+                        <rect x="52" y="59" width="4" height="4" fill="white" stroke="black" stroke-width="1"/>
+                        <rect x="44" y="67" width="4" height="4" fill="white" stroke="black" stroke-width="1"/>
+                        <rect x="52" y="67" width="4" height="4" fill="white" stroke="black" stroke-width="1"/>
+                        <line x1="90" y1="40" x2="90" y2="70" stroke="black" stroke-width="2"/>
+                        <circle cx="90" cy="72" r="3" fill="black"/>
+                    </svg>
                 </div>
             </div>
+            <p class="text-[10px] font-bold text-gray-400 uppercase tracking-[0.2em] mt-2">Capacitación Superior y Construcción</p>
         </div>
     </header>
 
     <main class="flex-grow p-4 sm:p-8">
         <div class="max-w-5xl mx-auto">
             
-            <!-- Search Form -->
-            <div id="searchSection" class="bg-white p-8 rounded-xl shadow-sm border border-gray-100 mb-8 no-print">
-                <h1 class="text-2xl font-semibold text-gray-800 mb-6">Consulta de Certificados</h1>
+            <!-- Buscador -->
+            <section id="searchSection" class="bg-white p-8 rounded-2xl shadow-sm border border-gray-100 mb-8 no-print">
+                <h1 class="text-2xl font-bold text-gray-800 mb-6 flex items-center gap-2">
+                    <i class="fas fa-certificate text-[#FF6600]"></i> 
+                    Sistema de Validación de Certificados
+                </h1>
                 <div class="flex flex-col sm:flex-row gap-4">
                     <div class="flex-grow">
-                        <label for="dniInput" class="block text-sm font-medium text-gray-700 mb-1">DNI del Alumno</label>
+                        <label for="dniInput" class="block text-sm font-semibold text-gray-600 mb-2">Número de DNI</label>
                         <div class="relative">
-                            <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
-                                <i class="fas fa-id-card text-gray-400"></i>
-                            </div>
+                            <span class="absolute inset-y-0 left-0 pl-3 flex items-center text-gray-400">
+                                <i class="fas fa-id-card"></i>
+                            </span>
                             <input type="text" id="dniInput" 
-                                class="block w-full pl-10 pr-3 py-3 border border-gray-300 rounded-lg focus:ring-orange-500 focus:border-orange-500 text-lg" 
-                                placeholder="Ingrese número de DNI"
+                                class="block w-full pl-10 pr-3 py-3.5 border border-gray-200 rounded-xl focus:ring-2 focus:ring-orange-500 focus:border-orange-500 outline-none transition-all text-lg" 
+                                placeholder="Ingrese su DNI aquí"
                                 onkeypress="if(event.key === 'Enter') validateCertificate()">
                         </div>
                     </div>
                     <div class="flex items-end">
                         <button onclick="validateCertificate()" 
-                            class="w-full sm:w-auto bg-brand-orange text-white px-8 py-3 rounded-lg font-bold transition-all flex items-center justify-center gap-2 text-lg">
-                            <i class="fas fa-search"></i> Validar
+                            class="w-full sm:w-auto bg-brand-orange text-white px-10 py-3.5 rounded-xl font-bold shadow-lg shadow-orange-200 transition-all hover:-translate-y-1 active:scale-95 flex items-center justify-center gap-2 text-lg">
+                            <i class="fas fa-search"></i> Buscar
                         </button>
                     </div>
                 </div>
-            </div>
+            </section>
 
-            <!-- Results Section -->
-            <div id="resultsSection" class="hidden">
-                <div class="bg-white p-4 sm:p-8 rounded-xl border border-gray-200 shadow-lg">
-                    <div class="flex justify-between items-center border-b border-gray-100 pb-4 mb-6">
-                        <h2 class="text-3xl font-light text-gray-600">Registros</h2>
+            <!-- Sección de Resultados -->
+            <section id="resultsSection" class="hidden fade-in">
+                <div class="bg-white p-6 sm:p-10 rounded-2xl border border-gray-200 shadow-xl print-container">
+                    <div class="flex justify-between items-center border-b border-gray-100 pb-6 mb-8">
+                        <h2 class="text-4xl font-light text-gray-500">Registros</h2>
+                        <i class="fas fa-check-circle text-green-500 text-3xl"></i>
                     </div>
 
-                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-8">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-8 mb-10 bg-gray-50 p-6 rounded-xl border border-gray-100">
                         <div>
-                            <span class="text-gray-500 font-medium mr-2">Nombres y Apellidos:</span>
-                            <span id="resNombre" class="text-gray-800 font-semibold"></span>
+                            <span class="block text-xs uppercase font-bold text-gray-400 mb-1">Nombres y Apellidos:</span>
+                            <span id="resNombre" class="text-xl text-gray-800 font-bold"></span>
                         </div>
                         <div>
-                            <span class="text-gray-500 font-medium mr-2">N° DNI:</span>
-                            <span id="resDni" class="text-gray-800 font-semibold"></span>
+                            <span class="block text-xs uppercase font-bold text-gray-400 mb-1">N° DNI del Estudiante:</span>
+                            <span id="resDni" class="text-xl text-gray-800 font-bold"></span>
                         </div>
                     </div>
 
-                    <div class="overflow-x-auto border border-gray-100 rounded-lg">
+                    <div class="overflow-x-auto">
                         <table class="min-w-full divide-y divide-gray-200">
-                            <thead class="bg-gray-50">
+                            <thead class="bg-gray-100">
                                 <tr>
-                                    <th scope="col" class="px-6 py-3 text-center text-xs font-bold text-gray-700 uppercase tracking-wider">Cod. de Registro</th>
-                                    <th scope="col" class="px-6 py-3 text-center text-xs font-bold text-gray-700 uppercase tracking-wider">Curso</th>
-                                    <th scope="col" class="px-6 py-3 text-center text-xs font-bold text-gray-700 uppercase tracking-wider">Fecha de Emisión</th>
-                                    <th scope="col" class="px-6 py-3 text-center text-xs font-bold text-gray-700 uppercase tracking-wider">Descargas</th>
-                                    <th scope="col" class="px-6 py-3 text-center text-xs font-bold text-gray-700 uppercase tracking-wider">Compartir</th>
+                                    <th class="px-6 py-4 text-center text-xs font-bold text-gray-600 uppercase tracking-widest">Cod. de Registro</th>
+                                    <th class="px-6 py-4 text-center text-xs font-bold text-gray-600 uppercase tracking-widest">Curso Académico</th>
+                                    <th class="px-6 py-4 text-center text-xs font-bold text-gray-600 uppercase tracking-widest">Fecha Emisión</th>
+                                    <th class="px-6 py-4 text-center text-xs font-bold text-gray-600 uppercase tracking-widest">Certificado</th>
+                                    <th class="px-6 py-4 text-center text-xs font-bold text-gray-600 uppercase tracking-widest">Compartir</th>
                                 </tr>
                             </thead>
-                            <tbody id="tableBody" class="bg-white divide-y divide-gray-200">
-                                <!-- Filas dinámicas -->
+                            <tbody id="tableBody" class="divide-y divide-gray-100">
+                                <!-- Contenido dinámico -->
                             </tbody>
                         </table>
                     </div>
 
-                    <div class="mt-10 flex flex-col sm:flex-row justify-between gap-4 no-print">
-                        <button onclick="window.print()" class="bg-[#5d6d7e] text-white px-6 py-2 rounded-lg font-medium flex items-center justify-center gap-2 hover:bg-[#4a5766]">
-                            <i class="fas fa-print"></i> Imprimir Página
+                    <div class="mt-12 flex flex-col sm:flex-row justify-between gap-4 no-print border-t border-gray-100 pt-8">
+                        <button onclick="window.print()" class="bg-[#5d6d7e] text-white px-8 py-3 rounded-xl font-bold flex items-center justify-center gap-2 hover:bg-[#4a5766] transition-all">
+                            <i class="fas fa-print"></i> Imprimir Reporte
                         </button>
-                        <button onclick="resetSearch()" class="bg-[#f1c40f] text-black px-6 py-2 rounded-lg font-bold flex items-center justify-center gap-2 hover:bg-[#d4ac0d]">
-                            <i class="fas fa-arrow-left"></i> Volver
+                        <button onclick="resetSearch()" class="bg-[#f1c40f] text-black px-8 py-3 rounded-xl font-bold flex items-center justify-center gap-2 hover:bg-[#d4ac0d] transition-all">
+                            <i class="fas fa-undo"></i> Nueva consulta
                         </button>
                     </div>
                 </div>
-            </div>
+            </section>
 
-            <!-- Not Found State -->
-            <div id="notFoundSection" class="hidden text-center py-12 bg-white rounded-xl border border-gray-100 shadow-sm">
-                <i class="fas fa-exclamation-circle text-gray-300 text-6xl mb-4"></i>
-                <h3 class="text-xl font-bold text-gray-700">No se encontraron registros</h3>
-                <p class="text-gray-500">El DNI ingresado no cuenta con certificados registrados.</p>
-                <button onclick="resetSearch()" class="mt-6 text-orange-600 font-bold hover:underline">Intentar de nuevo</button>
-            </div>
+            <!-- Estado: No Encontrado -->
+            <section id="notFoundSection" class="hidden fade-in text-center py-16 bg-white rounded-2xl border border-gray-100 shadow-sm">
+                <div class="bg-gray-50 w-24 h-24 rounded-full flex items-center justify-center mx-auto mb-6">
+                    <i class="fas fa-search-minus text-gray-300 text-4xl"></i>
+                </div>
+                <h3 class="text-2xl font-bold text-gray-700">Sin resultados encontrados</h3>
+                <button onclick="resetSearch()" class="mt-8 text-orange-600 font-bold hover:scale-105 transition-transform flex items-center justify-center gap-2 mx-auto">
+                    <i class="fas fa-arrow-left"></i> Regresar
+                </button>
+            </section>
         </div>
     </main>
 
-    <footer class="bg-white border-t border-gray-200 py-6 no-print">
-        <div class="max-w-5xl mx-auto px-4 text-center text-gray-400 text-xs">
-            &copy; 2026 ING EDUCA - Capacitación Superior y Construcción.
+    <footer class="bg-white border-t border-gray-100 py-8 no-print">
+        <div class="max-w-5xl mx-auto px-4 text-center text-gray-400 text-sm">
+            &copy; 2026 <strong>ING EDUCA</strong> - Todos los derechos reservados.
         </div>
     </footer>
 
-    <div id="errorModal" class="fixed inset-0 bg-black bg-opacity-50 hidden flex items-center justify-center z-50 p-4">
-        <div class="bg-white rounded-lg p-6 max-w-sm w-full text-center">
-            <i class="fas fa-info-circle text-orange-500 text-4xl mb-4"></i>
-            <p id="errorMsg" class="text-gray-700 mb-6"></p>
-            <button onclick="closeModal()" class="bg-brand-orange text-white px-6 py-2 rounded-lg font-bold w-full">Cerrar</button>
+    <div id="errorModal" class="fixed inset-0 bg-black/60 hidden flex items-center justify-center z-50 p-4 backdrop-blur-sm">
+        <div class="bg-white rounded-2xl p-8 max-w-sm w-full text-center shadow-2xl">
+            <p id="errorMsg" class="text-gray-700 font-medium mb-8"></p>
+            <button onclick="closeModal()" class="bg-gray-900 text-white px-6 py-3 rounded-xl font-bold w-full">Cerrar</button>
         </div>
     </div>
 
     <script>
-        const dbCertificados = [
+        // Base de Datos Centralizada
+        const baseDeDatos = [
+            {
+                dni: "48051161",
+                nombre: "Michael Andrés Ticona Vilca",
+                certificados: [
+                    {
+                        codigo: "IE-OP-50901",
+                        curso: "OFIMÁTICA PROFESIONAL",
+                        fecha: "15/1/2026"
+                    }
+                ]
+            },
             {
                 dni: "76964632",
                 nombre: "José Antonio Zambrano Rodríguez",
@@ -197,41 +216,42 @@
             const tableBody = document.getElementById('tableBody');
 
             if (!dni) {
-                showModal("Por favor, ingrese un número de DNI.");
+                showModal("Ingrese un DNI válido.");
                 return;
             }
 
-            const registro = dbCertificados.find(item => item.dni === dni);
+            const registro = baseDeDatos.find(r => r.dni === dni);
 
             if (registro) {
                 document.getElementById('resNombre').textContent = registro.nombre;
                 document.getElementById('resDni').textContent = registro.dni;
 
                 tableBody.innerHTML = '';
-                registro.certificados.forEach(cert => {
-                    const row = `
-                        <tr>
-                            <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-700 text-center">${cert.codigo}</td>
-                            <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-700 text-center font-medium">${cert.curso}</td>
-                            <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-700 text-center">${cert.fecha}</td>
-                            <td class="px-6 py-4 whitespace-nowrap text-center flex justify-center gap-2">
-                                <button onclick="downloadCertificate('${cert.codigo}', '${cert.curso}', '${registro.nombre}', '${registro.dni}', '${cert.fecha}')" 
-                                    class="bg-[#FF6600] text-white px-3 py-1.5 rounded text-[10px] font-bold flex items-center gap-1 hover:bg-[#e65c00]" title="Descargar PDF">
-                                    PDF <i class="fas fa-file-pdf"></i>
-                                </button>
-                                <button onclick="downloadHTML('${cert.codigo}', '${cert.curso}', '${registro.nombre}', '${registro.dni}', '${cert.fecha}')" 
-                                    class="bg-blue-600 text-white px-3 py-1.5 rounded text-[10px] font-bold flex items-center gap-1 hover:bg-blue-700" title="Descargar HTML">
-                                    HTML <i class="fas fa-file-code"></i>
-                                </button>
+                registro.certificados.forEach(c => {
+                    tableBody.innerHTML += `
+                        <tr class="hover:bg-gray-50 transition-colors">
+                            <td class="px-6 py-5 text-sm text-gray-700 text-center">${c.codigo}</td>
+                            <td class="px-6 py-5 text-sm text-gray-800 font-bold text-center">${c.curso}</td>
+                            <td class="px-6 py-5 text-sm text-gray-500 text-center">${c.fecha}</td>
+                            <td class="px-6 py-5 text-center">
+                                <div class="flex justify-center gap-2">
+                                    <button onclick="exportarPDF('${c.codigo}', '${c.curso}', '${registro.nombre}', '${registro.dni}', '${c.fecha}')" 
+                                        class="bg-[#FF6600] text-white px-3 py-1.5 rounded-lg text-[10px] font-black uppercase hover:bg-[#e65c00]">
+                                        PDF <i class="fas fa-file-pdf"></i>
+                                    </button>
+                                    <button onclick="exportarHTML('${c.codigo}', '${c.curso}', '${registro.nombre}', '${registro.dni}', '${c.fecha}')" 
+                                        class="bg-blue-600 text-white px-3 py-1.5 rounded-lg text-[10px] font-black uppercase hover:bg-blue-700">
+                                        HTML <i class="fas fa-code"></i>
+                                    </button>
+                                </div>
                             </td>
-                            <td class="px-6 py-4 whitespace-nowrap text-center">
-                                <button class="border border-gray-300 rounded p-1.5 hover:bg-gray-50 text-gray-500">
-                                    <i class="fas fa-share-alt"></i>
+                            <td class="px-6 py-5 text-center">
+                                <button class="text-gray-400 hover:text-orange-500 text-lg">
+                                    <i class="fas fa-share-nodes"></i>
                                 </button>
                             </td>
                         </tr>
                     `;
-                    tableBody.innerHTML += row;
                 });
 
                 searchSection.classList.add('hidden');
@@ -244,41 +264,34 @@
             }
         }
 
-        function downloadCertificate(codigo, curso, nombre, dni, fecha) {
+        function exportarPDF(codigo, curso, nombre, dni, fecha) {
             const { jsPDF } = window.jspdf;
             const doc = new jsPDF();
-            doc.setFont("helvetica", "bold");
+            doc.setFillColor(0, 0, 0);
+            doc.rect(0, 0, 210, 40, 'F');
+            doc.setTextColor(255, 255, 255);
             doc.setFontSize(22);
-            doc.text("ING EDUCA", 105, 30, { align: "center" });
-            doc.setFontSize(10);
-            doc.setFont("helvetica", "normal");
-            doc.text("CAPACITACIÓN SUPERIOR Y CONSTRUCCIÓN", 105, 36, { align: "center" });
-            doc.setLineWidth(0.5);
-            doc.line(20, 42, 190, 42);
-            doc.setFontSize(16);
             doc.setFont("helvetica", "bold");
+            doc.text("ING EDUCA", 105, 25, { align: "center" });
+            doc.setTextColor(60, 60, 60);
+            doc.setFontSize(18);
             doc.text("CONSTANCIA DE VALIDACIÓN", 105, 60, { align: "center" });
             doc.setFontSize(12);
             doc.setFont("helvetica", "normal");
-            doc.text("Se deja constancia de la veracidad del certificado emitido a:", 20, 80);
+            doc.text("Se valida que el estudiante:", 105, 80, { align: "center" });
+            doc.setFontSize(16);
             doc.setFont("helvetica", "bold");
-            doc.setFontSize(14);
-            doc.text(nombre.toUpperCase(), 105, 95, { align: "center" });
-            doc.setFont("helvetica", "normal");
+            doc.setTextColor(0, 0, 0);
+            doc.text(nombre.toUpperCase(), 105, 90, { align: "center" });
             doc.setFontSize(12);
-            doc.text(`Identificado con DNI N°: ${dni}`, 105, 105, { align: "center" });
-            doc.text("Por haber cursado y aprobado satisfactoriamente el curso de:", 20, 125);
-            doc.setFont("helvetica", "bold");
-            doc.text(curso, 20, 135);
-            doc.text(`Código de Registro: ${codigo}`, 20, 150);
-            doc.text(`Fecha de Emisión: ${fecha}`, 20, 160);
-            doc.setFontSize(10);
-            doc.setFont("helvetica", "italic");
-            doc.text("Documento generado electrónicamente por el sistema de validación de ING EDUCA.", 105, 200, { align: "center" });
+            doc.setFont("helvetica", "normal");
+            doc.text(`DNI N° ${dni}`, 105, 100, { align: "center" });
+            doc.text(`Curso: ${curso}`, 105, 120, { align: "center" });
+            doc.text(`Código: ${codigo}`, 105, 130, { align: "center" });
             doc.save(`Validacion_${codigo}.pdf`);
         }
 
-        function downloadHTML(codigo, curso, nombre, dni, fecha) {
+        function exportarHTML(codigo, curso, nombre, dni, fecha) {
             const htmlContent = `
 <!DOCTYPE html>
 <html lang="es">
@@ -286,55 +299,30 @@
     <meta charset="UTF-8">
     <title>Certificado - ${codigo}</title>
     <style>
-        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background: #f0f2f5; display: flex; justify-content: center; padding: 40px; }
-        .cert-card { background: white; width: 800px; padding: 60px; border: 15px solid #FF6600; box-shadow: 0 10px 30px rgba(0,0,0,0.1); position: relative; }
-        .header { text-align: center; margin-bottom: 40px; }
-        .title { color: #000; font-size: 38px; font-weight: 900; margin: 0; }
-        .subtitle { color: #FF6600; font-size: 42px; font-weight: 900; margin: -10px 0 0 0; }
-        .tagline { font-size: 12px; color: #666; text-transform: uppercase; letter-spacing: 2px; margin-top: 10px; }
-        .divider { height: 2px; background: #eee; margin: 30px 0; }
-        .content { text-align: center; }
-        .main-text { font-size: 18px; color: #444; margin-bottom: 20px; }
-        .name { font-size: 32px; font-weight: bold; color: #222; margin: 20px 0; text-transform: uppercase; }
-        .course { font-size: 24px; font-weight: bold; color: #FF6600; margin: 20px 0; }
-        .details { margin-top: 40px; display: flex; justify-content: space-between; border-top: 1px solid #eee; padding-top: 20px; color: #777; font-size: 14px; }
-        .footer-note { margin-top: 50px; font-style: italic; color: #999; font-size: 12px; text-align: center; }
+        body { font-family: sans-serif; display: flex; justify-content: center; align-items: center; min-height: 100vh; background: #eee; }
+        .diploma { background: white; width: 700px; padding: 50px; border: 15px solid #FF6600; text-align: center; box-shadow: 0 0 20px rgba(0,0,0,0.2); }
+        h1 { color: #333; margin: 0; font-size: 40px; }
+        .orange { color: #FF6600; }
+        .name { font-size: 30px; font-weight: bold; margin: 30px 0; text-decoration: underline; }
     </style>
 </head>
 <body>
-    <div class="cert-card">
-        <div class="header">
-            <h1 class="title">ING</h1>
-            <h2 class="subtitle">EDUCA</h2>
-            <div class="tagline">Capacitación Superior y Construcción</div>
-        </div>
-        <div class="divider"></div>
-        <div class="content">
-            <p class="main-text">CONSTANCIA DE VALIDACIÓN DE CERTIFICADO</p>
-            <p>Se certifica que la siguiente información es verídica:</p>
-            <div class="name">${nombre}</div>
-            <p>DNI N°: <strong>${dni}</strong></p>
-            <p>Ha completado satisfactoriamente el curso de:</p>
-            <div class="course">${curso}</div>
-        </div>
-        <div class="details">
-            <div>CÓDIGO: <strong>${codigo}</strong></div>
-            <div>EMISIÓN: <strong>${fecha}</strong></div>
-        </div>
-        <div class="footer-note">Este es un documento de validación digital emitido por el sistema oficial de ING EDUCA.</div>
+    <div class="diploma">
+        <h1>ING <span class="orange">EDUCA</span></h1>
+        <p>VALIDACIÓN DIGITAL</p>
+        <div class="name">${nombre}</div>
+        <p>Identificado con DNI <strong>${dni}</strong></p>
+        <p>Ha completado el curso de <strong>${curso}</strong></p>
+        <p>Código de registro: <strong>${codigo}</strong></p>
     </div>
 </body>
 </html>`;
-
             const blob = new Blob([htmlContent], { type: 'text/html' });
             const url = URL.createObjectURL(blob);
             const a = document.createElement('a');
             a.href = url;
             a.download = `Certificado_${codigo}.html`;
-            document.body.appendChild(a);
             a.click();
-            document.body.removeChild(a);
-            URL.revokeObjectURL(url);
         }
 
         function resetSearch() {
@@ -342,7 +330,6 @@
             document.getElementById('notFoundSection').classList.add('hidden');
             document.getElementById('searchSection').classList.remove('hidden');
             document.getElementById('dniInput').value = '';
-            document.getElementById('dniInput').focus();
         }
 
         function showModal(msg) {
